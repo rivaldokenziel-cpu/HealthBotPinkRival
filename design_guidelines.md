@@ -1,184 +1,173 @@
-# HealthBotPink Design Guidelines
+# HealthBot Design Guidelines
 
 ## Design Approach
-**Selected Approach:** Modern healthcare application with warm, accessible aesthetics inspired by Headspace's approachable wellness design + Linear's clean interface patterns
+**Reference-Based Approach** inspired by ChatGPT's conversational UI combined with wellness apps like Calm and Headspace for soothing aesthetics. The interface prioritizes trust, clarity, and emotional comfort essential for health-related conversations.
 
-**Core Principles:**
-- Trust through clarity and professional presentation
-- Warmth through thoughtful color and rounded elements
-- Efficiency with conversational ease
+**Core Principle**: Create a safe, calming space for health discussions through gentle colors, clear typography, and intuitive chat interactions.
 
 ---
 
 ## Color Palette
 
-**Primary (Pink Spectrum):**
-- Primary Pink: 330 75% 60% - main brand color, CTAs, active states
-- Pink Light: 330 85% 95% - backgrounds, subtle highlights
-- Pink Dark: 330 60% 45% - hover states, emphasis
+### Light Mode (Primary)
+- **Background**: 330 100% 98% (soft blush white)
+- **Surface**: 330 60% 95% (light pink card backgrounds)
+- **Primary**: 330 70% 75% (medium pink pastel for accents)
+- **Secondary**: 340 60% 85% (lighter rose for hover states)
+- **Text Primary**: 330 30% 25% (warm dark for readability)
+- **Text Secondary**: 330 20% 50% (muted pink-gray)
+- **Border**: 330 40% 90% (subtle pink borders)
+- **Success**: 150 50% 75% (soft mint green for positive health indicators)
+- **Warning**: 30 80% 85% (soft peach for cautions)
 
-**Neutrals:**
-- Background: 240 10% 98% (light) / 240 8% 12% (dark)
-- Surface: 0 0% 100% (light) / 240 6% 16% (dark)
-- Text Primary: 240 8% 12% (light) / 240 5% 96% (dark)
-- Text Secondary: 240 5% 45% (light) / 240 4% 70% (dark)
-- Border: 240 6% 90% (light) / 240 5% 25% (dark)
-
-**Accent (Minimal Use):**
-- Success: 142 70% 50%
-- Warning: 38 92% 50%
-- Info: 217 91% 60%
+### Dark Mode
+- **Background**: 330 20% 12% (deep burgundy-black)
+- **Surface**: 330 15% 18% (slightly lighter cards)
+- **Primary**: 330 60% 65% (brighter pink for visibility)
+- **Text**: 330 20% 90% (light pink-white)
 
 ---
 
 ## Typography
 
-**Font Stack:**
-- Primary: 'Inter', system-ui, sans-serif (headers, UI)
-- Secondary: 'Inter', system-ui (body, conversational text)
+**Font Families**:
+- Primary: 'Inter' (Google Fonts) - clean, modern, highly readable for health content
+- Accent: 'DM Sans' (Google Fonts) - friendly warmth for headings
 
-**Scale:**
-- Hero/Display: text-5xl to text-6xl, font-bold
-- H1: text-4xl, font-semibold
-- H2: text-3xl, font-semibold
-- H3: text-2xl, font-medium
-- Body Large: text-lg, font-normal
-- Body: text-base, font-normal
-- Small: text-sm, font-normal
-- Chat Messages: text-base, leading-relaxed
+**Scale**:
+- Headings: text-2xl to text-4xl, font-semibold
+- Body: text-base (16px), font-normal
+- Chat messages: text-sm to text-base
+- Timestamps: text-xs, text-secondary
+- Input: text-base
 
 ---
 
 ## Layout System
 
-**Spacing Units:** Consistently use 4, 8, 12, 16, 24, 32 (p-4, m-8, gap-6, py-16, etc.)
+**Spacing Units**: Consistent use of Tailwind units: 2, 4, 6, 8, 12, 16, 20 for predictable rhythm
 
-**Container Widths:**
-- Chat Interface: max-w-4xl
-- Landing/Marketing: max-w-7xl
-- Forms: max-w-md
+**Chat Layout Structure**:
+- Full-height viewport (h-screen) with flex column
+- Header: Fixed top, h-16 with logo and settings
+- Chat area: flex-1 with overflow-y-auto
+- Input area: Fixed bottom, p-4 to p-6
 
-**Grid System:**
-- Feature grids: grid-cols-1 md:grid-cols-2 lg:grid-cols-3
-- Chat layout: Single column, centered
-- Sidebar navigation: Fixed 280px width
+**Responsive Breakpoints**:
+- Mobile: Single column, full-width chat
+- Desktop: Optional sidebar (w-64 to w-80) for conversation history + main chat area
 
 ---
 
 ## Component Library
 
-**Navigation:**
-- Clean horizontal navbar with subtle shadow
-- Logo left, navigation center, CTA right
-- Mobile: Hamburger with slide-out drawer
-- Sticky on scroll with backdrop blur
+### Chat Interface
+**Message Bubbles**:
+- User messages: Aligned right, bg-primary (pink), text-white, rounded-2xl with rounded-br-sm (tail effect), max-w-lg to max-w-2xl
+- Bot messages: Aligned left, bg-surface, text-primary, rounded-2xl with rounded-bl-sm, max-w-lg to max-w-2xl
+- Spacing: space-y-4 between messages, px-4 py-3 internal padding
+- Avatar: Small circular icons (w-8 h-8) next to bot messages
 
-**Hero Section:**
-- Large hero image showing diverse people engaging with health technology
-- Overlaid gradient: from pink-900/60 to transparent
-- Centered white text with blurred-background outline buttons
-- Height: min-h-[600px] lg:min-h-[700px]
+**Input Area**:
+- Container: bg-surface/80 backdrop-blur-sm with border-t
+- Textarea: rounded-full bg-white dark:bg-surface, border-2 border-primary/20, focus:border-primary, p-4, resize-none
+- Send button: Circular (w-10 h-10), bg-primary, absolute right-2 positioning with Heroicons paper-airplane icon
+- Character/token counter: text-xs text-secondary below input
 
-**Chat Interface:**
-- Message bubbles: User (pink gradient), Bot (white with subtle shadow)
-- Rounded-3xl bubbles with generous padding (px-6 py-4)
-- Avatar circles: 40px diameter, pink gradient for bot
-- Typing indicators: Animated dots in pink
-- Input field: Rounded-full with shadow, fixed to bottom
+### Navigation & Header
+**Top Header**:
+- bg-surface/90 backdrop-blur-md, border-b
+- Logo/branding on left with medical cross + "HealthBot" text
+- Right side: Settings icon button, theme toggle, user menu
+- All interactive elements use rounded-lg hover:bg-primary/10 transitions
 
-**Cards:**
-- Rounded-2xl with subtle shadow
-- Hover: Lift with shadow-lg transition
-- Border: 1px solid border color
-- Padding: p-6 to p-8
+**Sidebar (Desktop)**:
+- bg-surface with border-r
+- "New Chat" button at top (full-width, bg-primary)
+- Conversation history list with scrollable area
+- Each history item: hover:bg-primary/5, truncated title, timestamp below
+- Delete/rename actions on hover
 
-**Buttons:**
-- Primary: Pink gradient, white text, rounded-full, shadow-md
-- Secondary: White background, pink text, pink border
-- Outline on images: Blurred background (backdrop-blur-md), white text, white border
-- Size: px-8 py-3 for standard, px-6 py-2.5 for small
-- No custom hover states - native component handles this
+### Cards & Information Panels
+**Health Tip Cards** (optional feature):
+- rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10
+- border border-primary/20
+- p-6 spacing
+- Icon at top (Heroicons heart, shield-check)
+- Title + brief description
 
-**Forms:**
-- Inputs: Rounded-lg, border, focus:ring-2 ring-pink-500
-- Labels: Above inputs, font-medium, text-sm
-- Help text: Below inputs, text-xs, text-secondary
-- Validation: Inline messages with icons
+### Buttons & Interactive Elements
+**Primary Actions**:
+- bg-primary hover:bg-primary/90 text-white
+- rounded-full for main CTAs
+- rounded-lg for secondary actions
+- px-6 py-2.5 sizing
 
-**Feature Cards:**
-- Icon (pink gradient background, rounded-xl, 48px)
-- Title (text-xl, font-semibold)
-- Description (text-base, text-secondary)
-- Optional "Learn more" link in pink
+**Icon Buttons**:
+- w-10 h-10 rounded-full
+- hover:bg-primary/10 transition-colors
+- Use Heroicons (outline style)
 
-**Testimonials:**
-- Card-based layout with avatar, quote, name, role
-- Star ratings in pink
-- 3-column grid on desktop, single column mobile
+### Forms & Inputs
+**Text Inputs**:
+- rounded-lg border-2 border-primary/20
+- focus:border-primary focus:ring-2 focus:ring-primary/20
+- bg-white dark:bg-surface
+- px-4 py-2.5
 
-**Footer:**
-- Multi-column layout (4 columns on desktop)
-- Newsletter signup with inline form
-- Social icons in pink on hover
-- Privacy/Terms links
-- Trust badges (HIPAA compliant, etc.)
+### Loading States
+**Typing Indicator**:
+- Three animated dots (animate-pulse with staggered delays)
+- Inside bot message bubble
+- Subtle bounce animation
 
----
-
-## Page Sections (Landing)
-
-1. **Hero:** Full-width image with gradient overlay, headline, subheadline, dual CTAs
-2. **Features:** 3-column grid showcasing bot capabilities with icons
-3. **How It Works:** 3-step process with numbered cards and connecting line
-4. **Benefits:** Alternating image-text sections (2-3 items)
-5. **Testimonials:** 3-column testimonial cards with avatars
-6. **Trust/Security:** Badges and certifications in centered layout
-7. **CTA Section:** Strong call-to-action with demo preview
-8. **Footer:** Comprehensive with newsletter, links, social
-
----
-
-## Images
-
-**Hero Image:** 
-- Professional photo of person using smartphone for health consultation
-- Warm, natural lighting with medical professional in background
-- Diverse representation
-- High-quality, 1920x1080 minimum
-
-**Feature Illustrations:**
-- Modern, friendly illustrations showing bot interactions
-- Pink accent colors matching brand
-- Simple, clean style (consider using illustration libraries like unDraw)
-
-**Benefit Section Images:**
-- Authentic photos of people benefiting from health technology
-- Mobile mockups showing the chat interface
-- Dashboard/analytics previews
-
-**Testimonial Avatars:**
-- Circular cropped photos, 80px diameter
-- Diverse range of users
+**Skeleton Loaders**:
+- rounded rectangles with bg-primary/10
+- animate-pulse for loading messages
 
 ---
 
 ## Animations
 
-**Use Sparingly:**
-- Smooth scroll behavior
-- Chat message fade-in (100ms stagger)
-- Button hover lift (slight transform)
-- Card hover shadows
-- Typing indicator pulse
-- Page transitions: Fade only
+**Minimal, Purpose-Driven**:
+- Message appearance: Fade-in with slide-up (translate-y-2 opacity-0 to translate-y-0 opacity-100), duration-200
+- Button hovers: Simple scale-105 or bg color transitions
+- Typing indicator: Subtle pulse animation
+- NO complex scroll animations or distracting effects
 
 ---
 
-## Accessibility
+## Icons
 
-- WCAG AA contrast ratios minimum
-- Focus indicators: 2px pink ring
-- Keyboard navigation throughout
-- Alt text for all images
-- ARIA labels for interactive elements
-- Dark mode maintains same hierarchy and spacing
+**Library**: Heroicons (outline variant) via CDN
+**Common Icons**:
+- paper-airplane (send)
+- cog-6-tooth (settings)
+- heart (health/favorites)
+- shield-check (trust/security)
+- user-circle (profile)
+- moon/sun (theme toggle)
+- trash (delete conversation)
+
+---
+
+## Images
+
+**No Hero Image Required** - This is a utility chat application, not a marketing page.
+
+**Avatar/Icons Only**:
+- Bot avatar: Simple medical cross icon or friendly bot illustration in pink tones
+- User avatar: Initials or uploaded profile picture (circular, w-8 h-8)
+- Optional: Small decorative medical illustrations in empty states
+
+---
+
+## Accessibility & Quality
+
+- Maintain WCAG AA contrast ratios (pink on white tested)
+- Keyboard navigation for all chat functions (Tab, Enter to send)
+- Screen reader labels for icon buttons
+- Clear focus states (ring-2 ring-primary)
+- Consistent dark mode throughout including form inputs
+- Auto-scroll to latest message
+- Clear visual hierarchy in conversation flow
